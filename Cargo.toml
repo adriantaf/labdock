@@ -1,0 +1,23 @@
+[package]
+name = "labdock"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+resolver = "3"
+authors = ["Adrian Tafoya"]
+description = "Minimal auto-hiding dock for Labwc"
+repository = "https://github.com/adriantaf/labdock"
+license = "MIT"
+
+[dependencies]
+smithay-client-toolkit = { version = "=0.19.2", default-features = false }
+wayland-client = "0.31"
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+resvg = "0.45"
+tiny-skia = "0.11"
+freedesktop-icons = "0.4"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
